@@ -4,7 +4,6 @@ import com.javatechie.agents.OrderAgent;
 import com.javatechie.agents.RefundAgent;
 import com.javatechie.agents.ResponseAgent;
 import com.javatechie.agents.WorkflowSupportAgent;
-import com.javatechie.listener.DebugAgentListener;
 import com.javatechie.tool.OrderTools;
 import com.javatechie.tool.RefundTool;
 import dev.langchain4j.agentic.AgenticServices;
@@ -60,7 +59,6 @@ public class AgentConfig {
                 .sequenceBuilder(WorkflowSupportAgent.class)
                 .subAgents(orderAgent, refundAgent, responseAgent)
                 .outputKey("finalResponse")
-                .listener(new DebugAgentListener())
                 .build();
 
     }

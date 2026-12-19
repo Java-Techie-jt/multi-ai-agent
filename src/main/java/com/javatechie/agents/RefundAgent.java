@@ -21,8 +21,10 @@ public interface RefundAgent {
             Use the refund tool to check
             whether this order is eligible for refund.
 
-            Return only the refund decision
-            and policy explanation.
+            Use the decision and policy explanation returned by the tool.
+            If no verified order status or policy is available, say that
+            eligibility could not be verified. Do not infer eligibility.
+            This workflow does not issue refunds.
             """)
     @Agent(
             outputKey = "refundDecision",

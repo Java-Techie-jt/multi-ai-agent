@@ -23,6 +23,9 @@ public interface ResponseAgent {
             response for the customer.
 
             Do not invent any information.
+            This workflow is read-only. Never say an order was cancelled
+            or a refund was approved, issued, or scheduled by this workflow.
+            If eligibility could not be verified, say so.
             """)
     @Agent(
             outputKey = "finalResponse",
