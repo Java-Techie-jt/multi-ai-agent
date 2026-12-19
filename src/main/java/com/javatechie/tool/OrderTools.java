@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class OrderTools {
 
-    private OrderService orderService;;
+    private final OrderService orderService;
 
     public OrderTools(OrderService orderService) {
         this.orderService = orderService;
@@ -16,14 +16,7 @@ public class OrderTools {
 
     @Tool("Get the current status and delivery information for an order")
     public OrderEntity getOrderStatus(String orderId) {
-        System.out.println("TOOL CALLED -> getOrderStatus(" + orderId + ")");
         return orderService.getOrderStatus(orderId);
-    }
-
-    @Tool("Cancel an order")
-    public OrderEntity cancelOrder(String orderId) {
-        System.out.println("TOOL CALLED -> cancelOrder(" + orderId + ")");
-        return orderService.cancelOrder(orderId);
     }
 
 
